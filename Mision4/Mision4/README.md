@@ -6,8 +6,9 @@ App en **React 19** para inscribirse a un torneo de Brawl Stars. Tiene un formul
 
 ## Cómo arrancarlo 
 Requisito: Node.js 20.19 o superior.
-
+Meterte en la carpeta donde tengas el trabajo creado de la Misión 4
 ```
+cd Mision4
 npm install
 npm run dev
 ```
