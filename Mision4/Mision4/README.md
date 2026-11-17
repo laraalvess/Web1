@@ -42,7 +42,7 @@ Abre http://localhost:5173. Al arrancar, Vite también levanta una API de mentir
 ## Uso de IA
 He usado Claude (claude.ai) para esta práctica.
 
-**Qué hizo Claude:** escribió el proyecto completo a partir del enunciado: el formulario con React Hook Form, el esquema Zod, las consultas y la mutación con TanStack Query, la API de mentira y los estilos.
+**Qué hizo Claude:** Escribió el proyecto completo a partir del enunciado: el formulario con React Hook Form, el esquema Zod, las consultas y la mutación con TanStack Query, la API de mentira y los estilos.
 
 **Prompt real:** *«Tengo que hacer esta práctica, hazmela porfa»* (adjuntando el enunciado).
 
