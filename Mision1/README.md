@@ -14,8 +14,6 @@ Abre index.html en el navegador (o con Live Server).
 
 ## Uso de IA
 
-[COMPLETA ESTO CON TU VERSIÓN REAL. Ejemplo de estructura:]
-
 Usé Claude (chat) para generar la primera versión del proyecto a partir del enunciado. Prompt real: "quiero hacer un 3 en raya en JS puro con HTML+CSS+JS separados, sin frameworks, cumpliendo esta rúbrica: [ Seleccionar y modificar nodos del DOM (querySelector, textContent, classList)
 · Responder a eventos del usuario (click, input, teclado)
 · Usar variables con let/const, funciones y estructuras de control con criterio
