@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/* Modo oscuro controlado por una clase `.dark` en <html> (botón de la cabecera). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Sistema de diseño: todos los colores, fuentes, sombras y animaciones salen de aquí. */
+@theme {
+  --color-papel: #fbf3e0;
+  --color-tinta: #1a1040;
+  --color-morado: #5b35c9;
+  --color-morado-oscuro: #2b1b6b;
+  --color-amarillo: #ffd23f;
+  --color-rosa: #ff5e8a;
+
+  --font-display: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --radius-tarjeta: 1rem;
+
+  /* Sombra «dura» sin difuminar: la seña de identidad visual de la página. */
+  --shadow-bloque: 4px 4px 0 0 var(--color-tinta);
+  --shadow-bloque-claro: 4px 4px 0 0 var(--color-amarillo);
+
+  /* Bonus: animación de entrada registrada como utilidad (`animate-subir`). */
+  --animate-subir: subir 0.7s ease-out both;
+  @keyframes subir {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
