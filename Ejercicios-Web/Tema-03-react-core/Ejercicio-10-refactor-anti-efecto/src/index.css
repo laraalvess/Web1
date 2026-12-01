@@ -1,0 +1,28 @@
+/* Estilos mínimos del ejercicio */
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #222;
+  background: #fafafa;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+button,
+input {
+  font: inherit;
+  padding: 0.35rem 0.7rem;
+  margin: 0.2rem;
+}
+
+button {
+  cursor: pointer;
+}

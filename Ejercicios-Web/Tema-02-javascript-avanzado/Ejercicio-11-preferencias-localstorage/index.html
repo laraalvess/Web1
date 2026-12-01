@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 11 · Preferencias con localStorage</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+      background: #ffffff;
+      color: #1f2937;
+      transition: background 0.2s, color 0.2s;
+    }
+    body.oscuro {
+      background: #111827;
+      color: #f3f4f6;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+  </style>
+  <!-- defer: el script se ejecuta cuando el <body> ya existe y le aplica
+       la clase guardada en localStorage. -->
+  <script src="tema.js" defer></script>
+</head>
+<body>
+  <h1>Preferencias con localStorage</h1>
+  <p>Pulsa el botón, recarga la página y el tema se mantiene.</p>
+  <button id="btn-tema" type="button">Cambiar a tema oscuro</button>
+  <p>Comprobación: DevTools → Application → Local Storage → clave <code>tema</code>.</p>
+</body>
+</html>

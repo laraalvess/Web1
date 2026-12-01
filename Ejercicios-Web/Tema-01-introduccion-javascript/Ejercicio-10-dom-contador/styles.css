@@ -1,0 +1,24 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.5;
+}
+
+.contador {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contador button {
+  font-size: 1.5rem;
+  width: 3rem;
+}
+
+#valor {
+  font-size: 2rem;
+  min-width: 3ch;
+  text-align: center;
+}
