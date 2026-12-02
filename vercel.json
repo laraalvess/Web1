@@ -1,0 +1,166 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "ejercicio-12-primer-proyecto-vite": {
+      "root": "Ejercicios-Web/Tema-02-javascript-avanzado/Ejercicio-12-primer-proyecto-vite",
+      "framework": "vite"
+    },
+    "ejercicio-13-de-js-a-typescript": {
+      "root": "Ejercicios-Web/Tema-02-javascript-avanzado/Ejercicio-13-de-js-a-typescript",
+      "framework": "vite"
+    },
+    "ejercicio-01-hola-componente": {
+      "root": "Ejercicios-Web/Tema-03-react-core/Ejercicio-01-hola-componente",
+      "framework": "vite"
+    },
+    "ejercicio-02-tarjeta-perfil": {
+      "root": "Ejercicios-Web/Tema-03-react-core/Ejercicio-02-tarjeta-perfil",
+      "framework": "vite"
+    },
+    "ejercicio-03-contador": {
+      "root": "Ejercicios-Web/Tema-03-react-core/Ejercicio-03-contador",
+      "framework": "vite"
+    },
+    "ejercicio-04-lista-tareas": {
+      "root": "Ejercicios-Web/Tema-03-react-core/Ejercicio-04-lista-tareas",
+      "framework": "vite"
+    },
+    "ejercicio-05-filtro-derivado": {
+      "root": "Ejercicios-Web/Tema-03-react-core/Ejercicio-05-filtro-derivado",
+      "framework": "vite"
+    },
+    "ejercicio-06-reloj": {
+      "root": "Ejercicios-Web/Tema-03-react-core/Ejercicio-06-reloj",
+      "framework": "vite"
+    },
+    "ejercicio-07-levantar-estado": {
+      "root": "Ejercicios-Web/Tema-03-react-core/Ejercicio-07-levantar-estado",
+      "framework": "vite"
+    },
+    "ejercicio-08-tema-contexto": {
+      "root": "Ejercicios-Web/Tema-03-react-core/Ejercicio-08-tema-contexto",
+      "framework": "vite"
+    },
+    "ejercicio-09-carrito-reducer": {
+      "root": "Ejercicios-Web/Tema-03-react-core/Ejercicio-09-carrito-reducer",
+      "framework": "vite"
+    },
+    "ejercicio-10-refactor-anti-efecto": {
+      "root": "Ejercicios-Web/Tema-03-react-core/Ejercicio-10-refactor-anti-efecto",
+      "framework": "vite"
+    },
+    "ejercicio-01-input-controlado": {
+      "root": "Ejercicios-Web/Tema-04-formularios-http/Ejercicio-01-input-controlado",
+      "framework": "vite"
+    },
+    "ejercicio-02-login-rhf": {
+      "root": "Ejercicios-Web/Tema-04-formularios-http/Ejercicio-02-login-rhf",
+      "framework": "vite"
+    },
+    "ejercicio-03-registro-zod": {
+      "root": "Ejercicios-Web/Tema-04-formularios-http/Ejercicio-03-registro-zod",
+      "framework": "vite"
+    },
+    "ejercicio-04-alta-producto": {
+      "root": "Ejercicios-Web/Tema-04-formularios-http/Ejercicio-04-alta-producto",
+      "framework": "vite"
+    },
+    "ejercicio-05-controller-react-select": {
+      "root": "Ejercicios-Web/Tema-04-formularios-http/Ejercicio-05-controller-react-select",
+      "framework": "vite"
+    },
+    "ejercicio-06-accesibilidad": {
+      "root": "Ejercicios-Web/Tema-04-formularios-http/Ejercicio-06-accesibilidad",
+      "framework": "vite"
+    },
+    "ejercicio-07-fetch-a-mano": {
+      "root": "Ejercicios-Web/Tema-04-formularios-http/Ejercicio-07-fetch-a-mano",
+      "framework": "vite"
+    },
+    "ejercicio-08-tanstack-query": {
+      "root": "Ejercicios-Web/Tema-04-formularios-http/Ejercicio-08-tanstack-query",
+      "framework": "vite"
+    },
+    "ejercicio-09-validar-respuesta-zod": {
+      "root": "Ejercicios-Web/Tema-04-formularios-http/Ejercicio-09-validar-respuesta-zod",
+      "framework": "vite"
+    },
+    "ejercicio-10-usemutation": {
+      "root": "Ejercicios-Web/Tema-04-formularios-http/Ejercicio-10-usemutation",
+      "framework": "vite"
+    },
+    "ejercicio-11-xss-token": {
+      "root": "Ejercicios-Web/Tema-04-formularios-http/Ejercicio-11-xss-token",
+      "framework": "vite"
+    },
+    "ejercicio-12-crud-tareas": {
+      "root": "Ejercicios-Web/Tema-04-formularios-http/Ejercicio-12-crud-tareas",
+      "framework": "vite"
+    },
+    "ejercicio-01-instalacion": {
+      "root": "Ejercicios-Web/Tema-05-tailwind/Ejercicio-01-instalacion",
+      "framework": "vite"
+    },
+    "ejercicio-02-botones-estado": {
+      "root": "Ejercicios-Web/Tema-05-tailwind/Ejercicio-02-botones-estado",
+      "framework": "vite"
+    },
+    "ejercicio-03-tarjeta-producto": {
+      "root": "Ejercicios-Web/Tema-05-tailwind/Ejercicio-03-tarjeta-producto",
+      "framework": "vite"
+    },
+    "ejercicio-04-navbar-responsiva": {
+      "root": "Ejercicios-Web/Tema-05-tailwind/Ejercicio-04-navbar-responsiva",
+      "framework": "vite"
+    },
+    "ejercicio-05-grid-tarjetas": {
+      "root": "Ejercicios-Web/Tema-05-tailwind/Ejercicio-05-grid-tarjetas",
+      "framework": "vite"
+    },
+    "ejercicio-06-efecto-group": {
+      "root": "Ejercicios-Web/Tema-05-tailwind/Ejercicio-06-efecto-group",
+      "framework": "vite"
+    },
+    "ejercicio-07-theme": {
+      "root": "Ejercicios-Web/Tema-05-tailwind/Ejercicio-07-theme",
+      "framework": "vite"
+    },
+    "ejercicio-08-modo-oscuro": {
+      "root": "Ejercicios-Web/Tema-05-tailwind/Ejercicio-08-modo-oscuro",
+      "framework": "vite"
+    },
+    "ejercicio-09-auditoria-visual": {
+      "root": "Ejercicios-Web/Tema-05-tailwind/Ejercicio-09-auditoria-visual",
+      "framework": "vite"
+    },
+    "ejercicio-10-boton-cn": {
+      "root": "Ejercicios-Web/Tema-05-tailwind/Ejercicio-10-boton-cn",
+      "framework": "vite"
+    },
+    "ejercicio-11-mini-dashboard": {
+      "root": "Ejercicios-Web/Tema-05-tailwind/Ejercicio-11-mini-dashboard",
+      "framework": "vite"
+    },
+    "mi-app": {
+      "root": "mi-app",
+      "framework": "vite"
+    },
+    "mision2": {
+      "root": "Mision2",
+      "framework": "vite"
+    },
+    "mision3": {
+      "root": "Mision3",
+      "framework": "vite"
+    },
+    "mision4": {
+      "root": "Mision4/Mision4",
+      "framework": "vite"
+    },
+    "mision5": {
+      "root": "Mision5",
+      "framework": "vite"
+    }
+  },
+  "rewrites": []
+}
