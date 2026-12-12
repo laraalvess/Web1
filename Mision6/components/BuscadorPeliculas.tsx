@@ -2,16 +2,18 @@
 
 import { useEffect, useState } from "react";
 import type { Pelicula } from "@/lib/peliculas";
+import { ordenarPeliculas, type Orden } from "@/lib/orden";
 import PeliculaCard from "./PeliculaCard";
 
 export default function BuscadorPeliculas({ inicial }: { inicial: Pelicula[] }) {
   const [consulta, setConsulta] = useState("");
   const [resultados, setResultados] = useState<Pelicula[]>(inicial);
   const [error, setError] = useState<string | null>(null);
+  const [orden, setOrden] = useState<Orden>("likes");
 
   const buscando = consulta.trim() !== "";
   // Sin texto mostramos la lista que vino del servidor; con texto, lo que devuelve el API.
-  const peliculas = buscando ? resultados : inicial;
+  const peliculas = ordenarPeliculas(buscando ? resultados : inicial, orden);
 
   useEffect(() => {
     if (!buscando) return;
@@ -48,6 +50,18 @@ export default function BuscadorPeliculas({ inicial }: { inicial: Pelicula[] }) 
         onChange={(e) => setConsulta(e.target.value)}
         aria-label="Buscar películas"
       />
+      <label className="dato">
+        Ordenar por{" "}
+        <select
+          className="selector"
+          value={orden}
+          onChange={(e) => setOrden(e.target.value as Orden)}
+        >
+          <option value="likes">Más likes</option>
+          <option value="recientes">Más recientes</option>
+          <option value="titulo">Título (A-Z)</option>
+        </select>
+      </label>
       <p className="dato" aria-live="polite">
         {peliculas.length === 1 ? "1 película" : `${peliculas.length} películas`}
       </p>

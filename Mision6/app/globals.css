@@ -104,6 +104,16 @@ a { color: var(--acento); }
   margin-bottom: 1.5rem;
 }
 
+.selector {
+  margin-left: 0.4rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--borde);
+  background: var(--panel);
+  color: var(--texto);
+  font-size: 0.95rem;
+}
+
 .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
 
 .tarjeta {

@@ -44,6 +44,7 @@ components/
 lib/
   peliculas.ts                  Capa de datos (lista en memoria) + filtro
   validacion.ts                 Validación del cuerpo del POST
+  orden.ts                      Ordenar por likes, año o título (separado para que el cliente no cargue los datos)
 *.test.ts / *.test.tsx          Tests con Vitest y React Testing Library
 ```
 
@@ -61,6 +62,7 @@ Cualquier otro método (por ejemplo DELETE) devuelve 405; lo hace Next automáti
 
 - **Server Components por defecto.** Las páginas leen los datos llamando directamente a `lib/peliculas.ts` en el servidor: no hace falta pasar por HTTP para hablar con uno mismo.
 - **`'use client'` solo en 4 archivos:** `BuscadorPeliculas` (estado + onChange + fetch), `BotonVoto` (estado + onClick + fetch), `BotonTema` (onClick + localStorage + document) y `error.tsx` (Next lo obliga). `PeliculaCard` no lleva directiva porque no tiene estado, así que sirve en los dos lados.
+- **Ordenar en el buscador:** el selector "Ordenar por" usa `ordenarPeliculas` de `lib/orden.ts`. Va en un archivo aparte de `peliculas.ts` porque el buscador es un Client Component: si importara de `peliculas.ts`, la lista de películas en memoria acabaría también en el código que se descarga el navegador.
 - **El API se consume desde el cliente:** el buscador hace `GET /api/peliculas?q=` y los botones hacen `POST /api/peliculas/:slug/votos`.
 - **Modo claro / oscuro:** por defecto la web sigue el modo del sistema de quien la visita (`@media (prefers-color-scheme: light)` en `globals.css`, solo CSS). Además, el botón 🌓 de la cabecera permite cambiarlo a mano: pone `data-tema="claro"` u `"oscuro"` en `<html>` y lo guarda en `localStorage` para la próxima visita.
 - **Errores:** `notFound()` en la ruta dinámica (con su `not-found.tsx`), `error.tsx` para fallos inesperados y `loading.tsx` mientras carga.
@@ -87,6 +89,7 @@ Cualquier otro método (por ejemplo DELETE) devuelve 405; lo hace Next automáti
   4. Al arrancar `npm run dev` en mi ordenador, Next avisó en la terminal: *"Route /peliculas/[slug]: Next.js encountered URL data during prerendering… `params` accessed outside of `<Suspense>`"*. Con las "instant navigations" de Next 16.3+, leer `params` fuera de un `<Suspense>` puede hacer lenta la navegación. Se arregló añadiendo `app/peliculas/[slug]/loading.tsx`, que crea ese `<Suspense>` alrededor de la página.
   5. El primer test del botón 🌓 daba por hecho que el sistema estaba en modo oscuro, pero el navegador falso de los tests (jsdom) responde que está en claro, y el test falló. Se corrigió simulando el modo del sistema en cada test (claro y oscuro), y así se prueban los dos casos.
   6. Al cambiar el tema, el test del botón buscaba el texto "me gusta" y encontraba dos botones ("Me gusta" y "No me gusta"). Se corrigió buscando el nombre exacto del botón.
+  7. La primera versión de "Ordenar por" ponía la función de ordenar dentro de `lib/peliculas.ts`. Como el buscador es un Client Component, eso metía también la lista de películas en memoria en el código del navegador. Se movió a `lib/orden.ts`.
 
 ## Autopsia
 
