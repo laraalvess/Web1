@@ -76,6 +76,7 @@ a { color: var(--acento); }
 
 .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
 .dato { color: var(--suave); }
+.subtitulo-seccion { margin-top: 2.5rem; font-size: 1.3rem; }
 .migas { color: var(--suave); font-size: 0.85rem; }
 
 .boton {

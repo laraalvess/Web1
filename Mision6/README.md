@@ -21,7 +21,7 @@ npm start          # arranca el build
 ```
 app/
   layout.tsx                    Layout raíz (cabecera, menú, pie)
-  page.tsx                      Inicio (Server Component)
+  page.tsx                      Inicio (Server Component) con las 3 películas más recientes
   not-found.tsx                 404 general
   peliculas/
     layout.tsx                  Layout ANIDADO de la sección /peliculas
