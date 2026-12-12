@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BotonTema from "@/components/BotonTema";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <nav>
             <Link href="/">Inicio</Link>
             <Link href="/peliculas">Películas</Link>
+            <BotonTema />
           </nav>
         </header>
         <main className="contenedor">{children}</main>

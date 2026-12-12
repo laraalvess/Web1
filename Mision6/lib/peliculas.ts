@@ -73,6 +73,26 @@ const peliculasIniciales: Pelicula[] = [
       "Barbie empieza a tener dudas sobre su vida perfecta y viaja al mundo real para entender qué le está pasando.",
     likes: 6,
   },
+  {
+    slug: "up",
+    titulo: "Up",
+    anio: 2009,
+    director: "Pete Docter",
+    genero: "Animación",
+    sinopsis:
+      "Un anciano ata miles de globos a su casa para viajar a Sudamérica, sin saber que un niño explorador se ha colado en el porche.",
+    likes: 11,
+  },
+  {
+    slug: "la-la-land",
+    titulo: "La La Land",
+    anio: 2016,
+    director: "Damien Chazelle",
+    genero: "Musical",
+    sinopsis:
+      "Una aspirante a actriz y un pianista de jazz se enamoran en Los Ángeles mientras intentan cumplir sus sueños.",
+    likes: 7,
+  },
 ];
 
 // Next empaqueta por separado las páginas y el API, así que cada uno tendría

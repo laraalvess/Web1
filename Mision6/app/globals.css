@@ -9,10 +9,11 @@
   --texto-secundario: #ffffff;
 }
 
-/* Modo claro automático: si el ordenador o el móvil de quien visita la web
-   está en modo claro, cambiamos los colores. Solo CSS, sin JavaScript. */
+/* Modo claro.
+   1) Automático: si el sistema de quien visita está en claro (y no ha pulsado 🌓 para pedir oscuro).
+   2) Manual: si ha pulsado el botón 🌓 y ha elegido claro (data-tema="claro" en <html>). */
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-tema="oscuro"]) {
     --fondo: #f6f4fb;
     --panel: #ffffff;
     --texto: #1c1a26;
@@ -22,6 +23,17 @@
     --secundario: #e4e0f0;
     --texto-secundario: #1c1a26;
   }
+}
+
+:root[data-tema="claro"] {
+  --fondo: #f6f4fb;
+  --panel: #ffffff;
+  --texto: #1c1a26;
+  --suave: #5e5873;
+  --acento: #e0482a;
+  --borde: #d8d3e6;
+  --secundario: #e4e0f0;
+  --texto-secundario: #1c1a26;
 }
 
 * { box-sizing: border-box; }
@@ -48,6 +60,16 @@ a { color: var(--acento); }
 .cabecera nav { display: flex; gap: 1.5rem; }
 .cabecera a { color: var(--texto); text-decoration: none; }
 .logo { font-weight: 700; font-size: 1.2rem; }
+.cabecera nav { align-items: center; }
+
+.boton-tema {
+  background: transparent;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 0.3rem 0.6rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
 
 .contenedor { flex: 1; width: 100%; max-width: 900px; margin: 0 auto; padding: 2rem; }
 .pie { text-align: center; padding: 1rem; color: var(--suave); font-size: 0.85rem; }

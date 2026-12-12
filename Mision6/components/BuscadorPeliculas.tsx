@@ -48,6 +48,9 @@ export default function BuscadorPeliculas({ inicial }: { inicial: Pelicula[] }) 
         onChange={(e) => setConsulta(e.target.value)}
         aria-label="Buscar películas"
       />
+      <p className="dato" aria-live="polite">
+        {peliculas.length === 1 ? "1 película" : `${peliculas.length} películas`}
+      </p>
       {buscando && error && <p className="aviso error">{error}</p>}
       {!(buscando && error) && peliculas.length === 0 && (
         <p className="aviso">Ninguna película coincide con «{consulta}».</p>

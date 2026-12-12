@@ -40,9 +40,11 @@ components/
   PeliculaCard.tsx              Tarjeta (sin estado, vale en servidor y cliente)
   BuscadorPeliculas.tsx         'use client' — buscador que llama al API
   BotonVoto.tsx                 'use client' — botones de like que hacen POST al API
+  BotonTema.tsx                 'use client' — botón 🌓 de modo claro/oscuro
 lib/
   peliculas.ts                  Capa de datos (lista en memoria) + filtro
   validacion.ts                 Validación del cuerpo del POST
+*.test.ts / *.test.tsx          Tests con Vitest y React Testing Library
 ```
 
 ## API
@@ -58,9 +60,9 @@ Cualquier otro método (por ejemplo DELETE) devuelve 405; lo hace Next automáti
 ## Decisiones
 
 - **Server Components por defecto.** Las páginas leen los datos llamando directamente a `lib/peliculas.ts` en el servidor: no hace falta pasar por HTTP para hablar con uno mismo.
-- **`'use client'` solo en 3 archivos:** `BuscadorPeliculas` (estado + onChange + fetch), `BotonVoto` (estado + onClick + fetch) y `error.tsx` (Next lo obliga). `PeliculaCard` no lleva directiva porque no tiene estado, así que sirve en los dos lados.
+- **`'use client'` solo en 4 archivos:** `BuscadorPeliculas` (estado + onChange + fetch), `BotonVoto` (estado + onClick + fetch), `BotonTema` (onClick + localStorage + document) y `error.tsx` (Next lo obliga). `PeliculaCard` no lleva directiva porque no tiene estado, así que sirve en los dos lados.
 - **El API se consume desde el cliente:** el buscador hace `GET /api/peliculas?q=` y los botones hacen `POST /api/peliculas/:slug/votos`.
-- **Modo claro / oscuro automático:** con `@media (prefers-color-scheme: light)` en `globals.css` la web usa el modo que tenga puesto el sistema de quien la visita. Es solo CSS: no hace falta otro Client Component ni JavaScript.
+- **Modo claro / oscuro:** por defecto la web sigue el modo del sistema de quien la visita (`@media (prefers-color-scheme: light)` en `globals.css`, solo CSS). Además, el botón 🌓 de la cabecera permite cambiarlo a mano: pone `data-tema="claro"` u `"oscuro"` en `<html>` y lo guarda en `localStorage` para la próxima visita.
 - **Errores:** `notFound()` en la ruta dinámica (con su `not-found.tsx`), `error.tsx` para fallos inesperados y `loading.tsx` mientras carga.
 
 ## Uso de IA
@@ -69,8 +71,9 @@ Cualquier otro método (por ejemplo DELETE) devuelve 405; lo hace Next automáti
 - **Prompts reales:**
   1. Pegué el enunciado completo del M6 («U6 · Framework Next.js — M6 · Boss Final: Next.js… una aplicación Next.js 16 con App Router que combine Server Components, una ruta dinámica y un Route Handler propio…») para que me preparase un documento paso a paso.
   2. La primera versión iba de "bosses" de la asignatura y no la entendía, así que le pedí: «si porfii, cambialo a pelisss». Rehízo los datos, las rutas y los componentes con el tema de películas.
+  3. «no has cambiado lo del color, sigue apareciendo light solo en configuración». El modo automático no me bastaba: quería poder elegirlo yo en la propia web, así que se añadió el botón 🌓.
 - **Qué hizo la IA:** todo el código (páginas, layouts, Route Handlers, componentes, estilos y tests), el README y la guía.
-- **Qué hice yo:** elegir el tema de películas, pedir el modo claro/oscuro (vi que el ajuste "Light" de la herramienta de Next solo cambiaba esa herramienta y no mi web), arrancar el proyecto en mi ordenador (incluido arreglar el bloqueo de PowerShell que no dejaba ejecutar `npm`), hacer los commits por partes, subirlo a GitHub, desplegarlo en Vercel y comprobar que funcionaba.
+- **Qué hice yo:** elegir el tema de películas, pedir el modo claro/oscuro con botón (vi que el ajuste "Light" de la herramienta de Next solo cambiaba esa herramienta y no mi web), arrancar el proyecto en mi ordenador (incluido arreglar el bloqueo de PowerShell que no dejaba ejecutar `npm`), subir el proyecto a GitHub con GitHub Desktop y después hacer un commit por cada mejora (botón de tema, tests de validación, películas nuevas, contador del buscador), desplegarlo en Vercel y comprobar que funcionaba.
 - **Cómo lo verifiqué:**
   - Abrí los GET del API en el navegador y probé el POST con `curl` (201 con un voto válido, 400 con un voto inválido o un JSON roto, 404 con una película que no existe y 405 con DELETE).
   - Di like en la web y recargué la página para ver que el número se mantenía. En la pestaña Network (F12) comprobé que el buscador y los botones llaman a mi API.
@@ -82,7 +85,8 @@ Cualquier otro método (por ejemplo DELETE) devuelve 405; lo hace Next automáti
   2. El linter marcó un `setState` síncrono dentro de un `useEffect` en el buscador. Se cambió para calcular la lista en el render.
   3. Al instalar Vitest, npm dio un error de dependencias (ERESOLVE) por la versión de `@types/node`. Se resolvió instalando `@types/node@22`.
   4. Al arrancar `npm run dev` en mi ordenador, Next avisó en la terminal: *"Route /peliculas/[slug]: Next.js encountered URL data during prerendering… `params` accessed outside of `<Suspense>`"*. Con las "instant navigations" de Next 16.3+, leer `params` fuera de un `<Suspense>` puede hacer lenta la navegación. Se arregló añadiendo `app/peliculas/[slug]/loading.tsx`, que crea ese `<Suspense>` alrededor de la página.
-  5. Al cambiar el tema, el test del botón buscaba el texto "me gusta" y encontraba dos botones ("Me gusta" y "No me gusta"). Se corrigió buscando el nombre exacto del botón.
+  5. El primer test del botón 🌓 daba por hecho que el sistema estaba en modo oscuro, pero el navegador falso de los tests (jsdom) responde que está en claro, y el test falló. Se corrigió simulando el modo del sistema en cada test (claro y oscuro), y así se prueban los dos casos.
+  6. Al cambiar el tema, el test del botón buscaba el texto "me gusta" y encontraba dos botones ("Me gusta" y "No me gusta"). Se corrigió buscando el nombre exacto del botón.
 
 ## Autopsia
 
