@@ -2,7 +2,7 @@
 
 Catálogo de películas con buscador, una página de detalle por película y un sistema de likes. Hecho con **Next.js 16 (App Router)**, Server Components y un API propio con Route Handlers.
 
-**Producción (Vercel):** PON-AQUÍ-TU-URL.vercel.app
+**Producción (Vercel):** https://mision6.vercel.app
 
 ## Cómo arrancarlo
 
@@ -75,7 +75,7 @@ Cualquier otro método (por ejemplo DELETE) devuelve 405; lo hace Next automáti
   2. La primera versión iba de "bosses" de la asignatura y no la entendía, así que le pedí: «si porfii, cambialo a pelisss». Rehízo los datos, las rutas y los componentes con el tema de películas.
   3. «no has cambiado lo del color, sigue apareciendo light solo en configuración». El modo automático no me bastaba: quería poder elegirlo yo en la propia web, así que se añadió el botón 🌓.
 - **Qué hizo la IA:** todo el código (páginas, layouts, Route Handlers, componentes, estilos y tests), el README y la guía.
-- **Qué hice yo:** elegir el tema de películas, pedir el modo claro/oscuro con botón (vi que el ajuste "Light" de la herramienta de Next solo cambiaba esa herramienta y no mi web), arrancar el proyecto en mi ordenador (incluido arreglar el bloqueo de PowerShell que no dejaba ejecutar `npm`), subir el proyecto a GitHub con GitHub Desktop y después hacer un commit por cada mejora (botón de tema, tests de validación, películas nuevas, contador del buscador), desplegarlo en Vercel y comprobar que funcionaba.
+- **Qué hice yo:** elegir el tema de películas, pedir el modo claro/oscuro con botón (vi que el ajuste "Light" de la herramienta de Next solo cambiaba esa herramienta y no mi web), arrancar el proyecto en mi ordenador (incluido arreglar el bloqueo de PowerShell que no dejaba ejecutar `npm`), subir el proyecto a GitHub con GitHub Desktop y después hacer un commit por cada mejora (botón de tema, tests de validación, películas nuevas, contador del buscador), desplegarlo en Vercel (https://mision6.vercel.app, eligiendo Mision6 como Root Directory porque el repositorio Web1 tiene todas las misiones) y comprobar que funcionaba.
 - **Cómo lo verifiqué:**
   - Abrí los GET del API en el navegador y probé el POST con `curl` (201 con un voto válido, 400 con un voto inválido o un JSON roto, 404 con una película que no existe y 405 con DELETE).
   - Di like en la web y recargué la página para ver que el número se mantenía. En la pestaña Network (F12) comprobé que el buscador y los botones llaman a mi API.
