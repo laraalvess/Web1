@@ -1,4 +1,4 @@
-# 🎬 CineClub — M6 · Boss Final (Next.js 16)
+# CineClub — M6 · Boss Final (Next.js 16)
 
 Catálogo de películas con buscador, una página de detalle por película y un sistema de likes. Hecho con **Next.js 16 (App Router)**, Server Components y un API propio con Route Handlers.
 
